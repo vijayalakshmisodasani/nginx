@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  nginx2:
+    image: nginx:latest
+    container_name: mynginx2
+    ports:
+      - "192.168.1.205:9090:80"
+    volumes:
+      - ./web:/usr/share/nginx/html
+      - nginx_data:/var/log/nginx
+    restart: always
+volumes:
+  nginx_data:
